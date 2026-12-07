@@ -8,7 +8,7 @@ Fork [`infinitelambda/dq-tools`](https://github.com/infinitelambda/dq-tools), cl
 
 ## Setting up an environment
 
-Prerequisites: Python 3.10–3.12 and [Poetry](https://python-poetry.org/docs/) 2.x.
+Prerequisites: Python 3.11–3.12 and [Poetry](https://python-poetry.org/docs/) 2.x.
 
 ```bash
 cd /path/to/dq-tools
