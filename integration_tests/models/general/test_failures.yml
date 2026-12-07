@@ -2,10 +2,13 @@ models:
   - name: test_failures
     data_tests:
       - dq_tools.expression_is_true_db:
-          expression: 1 / 0 # intentional error - this shouldn't be captured into result log
+          arguments:
+            expression: cast('abc' as integer) = 1
     columns:
       - name: col_non_zero
         data_tests:
           - dq_tools.expression_is_true_db:
-              expression: col_non_zero = 0 # intentional failure to check test result log
-              severity: error
+              config:
+                severity: error
+              arguments:
+                expression: col_non_zero = 0

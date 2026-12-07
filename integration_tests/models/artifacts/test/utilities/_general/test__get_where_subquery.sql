@@ -47,7 +47,7 @@ union all
 select  'ref with where | sql_escape' as test_case,
         '{{ result_node | escape }}' as input,
         '{{  dq_tools.__get_where_subquery(test_model, result_node.config, sql_escape=true) }}' as actual,
-        '(select * from {{ adapter.get_relation(database=target.database, schema=generate_schema_name("seed"), identifier="data_test__get_where_subquery") }} where id = \'1\') dbt_subquery' as expected
+        '(select * from {{ adapter.get_relation(database=target.database, schema=generate_schema_name("seed"), identifier="data_test__get_where_subquery") }} where id = {{ dbt.escape_single_quotes("'1'") }}) dbt_subquery' as expected
 
 -- ref referencing a package
 {%- set result_node -%}

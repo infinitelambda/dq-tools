@@ -13,7 +13,7 @@
   {% set where = config.get('where', none) %}
   {% if where is not none %}
     {%- set filtered -%}
-      (select * from {{ relation }} where {{ where | replace("'", "\\'") if sql_escape else where }}) dbt_subquery
+      (select * from {{ relation }} where {{ dbt.escape_single_quotes(where) if sql_escape else where }}) dbt_subquery
     {%- endset -%}
     {% do return(filtered) %}
   {%- else -%}

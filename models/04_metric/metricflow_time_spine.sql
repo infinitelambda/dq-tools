@@ -11,15 +11,8 @@
 -#}
 
 --Check https://docs.getdbt.com/docs/build/metricflow-time-spine
-{% set start_date = var("dbt_dq_tool_start_date", "to_date('01/01/2000','mm/dd/yyyy')") -%}
-{% set end_date = var("dbt_dq_tool_end_date", "to_date('01/01/2030','mm/dd/yyyy')") -%}
-
-{%- if target.type == "bigquery" %}
-
-  {% set start_date = var("dbt_dq_tool_start_date", "DATE(2000,01,01)") %}
-  {% set end_date = var("dbt_dq_tool_end_date", "DATE(2030,01,01)") %}
-
-{%- endif %}
+{% set start_date = var("dbt_dq_tool_start_date", "cast('2000-01-01' as date)") -%}
+{% set end_date = var("dbt_dq_tool_end_date", "cast('2030-01-01' as date)") -%}
 
 with days as (
 

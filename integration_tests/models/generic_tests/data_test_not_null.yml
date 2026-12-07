@@ -7,4 +7,5 @@ seeds:
       - name: name
         data_tests:
           - dq_tools.not_null_where_db:
-              where: id not in (-1, 2)
+              config:
+                where: id not in (-1, 2)

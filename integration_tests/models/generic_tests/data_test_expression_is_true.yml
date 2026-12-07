@@ -2,19 +2,25 @@ seeds:
   - name: data_test_expression_is_true
     data_tests:
       - dq_tools.expression_is_true_db:
-          where: id != -1
-          expression: (age is not null and name is not null)
+          config:
+            where: id != -1
+          arguments:
+            expression: (age is not null and name is not null)
     columns:
       - name: id
         data_tests:
           - dq_tools.expression_is_true_db:
-              expression: id is not null
+              arguments:
+                expression: id is not null
       - name: name
         data_tests:
           - dq_tools.expression_is_true_db:
-              where: id != -1
-              expression: length(name) = 1
+              config:
+                where: id != -1
+              arguments:
+                expression: length(name) = 1
       - name: age
         data_tests:
           - dq_tools.expression_is_true_db:
-              expression: age > 0
+              arguments:
+                expression: age > 0

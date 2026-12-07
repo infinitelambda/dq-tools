@@ -1,0 +1,35 @@
+name: ci (cloud dwh)
+
+on:
+  workflow_dispatch: # manual: proves cloud warehouse support
+
+jobs:
+  dwh:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: ["snowflake", "bigquery"]
+        dbt: ["v1", "v2"]
+    env:
+      DBT_SCHEMA: PRCI_${{ matrix.dbt }}_${{ github.run_id }}
+      DBT_SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.DBT_SNOWFLAKE_TEST_ACCOUNT }}
+      DBT_SNOWFLAKE_TEST_USER: ${{ secrets.DBT_SNOWFLAKE_TEST_USER }}
+      DBT_ENV_SECRET_SNOWFLAKE_TEST_PASSWORD: ${{ secrets.DBT_ENV_SECRET_SNOWFLAKE_TEST_PASSWORD }}
+      DBT_SNOWFLAKE_TEST_ROLE: ${{ secrets.DBT_SNOWFLAKE_TEST_ROLE }}
+      DBT_SNOWFLAKE_TEST_DATABASE: ${{ secrets.DBT_SNOWFLAKE_TEST_DATABASE }}
+      DBT_SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.DBT_SNOWFLAKE_TEST_WAREHOUSE }}
+      DBT_BIGQUERY_TEST_DATABASE: ${{ secrets.DBT_BIGQUERY_TEST_DATABASE }}
+      DBT_ENV_SECRET_BIGQUERY_SERVICE_KEY_PATH: ${{ github.workspace }}/bigquery-key.json
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write BigQuery key
+        if: matrix.adapter == 'bigquery'
+        run: printf '%s' "$KEY" > "$DBT_ENV_SECRET_BIGQUERY_SERVICE_KEY_PATH"
+        env:
+          KEY: ${{ secrets.DBT_ENV_SECRET_BIGQUERY_SERVICE_KEY_JSON }}
+      - uses: ./.github/actions/setup-dbt
+        with:
+          dbt: ${{ matrix.dbt }}
+      - name: Test dq-tools
+        run: ${{ matrix.dbt == 'v1' && 'poetry run ' || '' }}./run_test.sh ${{ matrix.adapter }} github
