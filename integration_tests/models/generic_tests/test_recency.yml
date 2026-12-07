@@ -2,16 +2,20 @@ models:
   - name: test_recency
     data_tests:
       - dq_tools.recency_db:
-          field: today
-          datepart: day
-          interval: 1
+          arguments:
+            field: today
+            datepart: day
+            interval: 1
       - dbt_utils.expression_is_true:
-          expression: 1 = 1
-          meta:
-            kpi_category: Validity
+          config:
+            meta:
+              kpi_category: Validity
+          arguments:
+            expression: 1 = 1
     columns:
       - name: today
         data_tests:
           - dq_tools.recency_db:
-              datepart: hour
-              interval: 24
+              arguments:
+                datepart: hour
+                interval: 24

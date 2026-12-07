@@ -10,3 +10,6 @@ test.env
 __pycache__
 /integration_tests/*/overview.md # used in `run_publish_docs.sh` ci process
 site/
+*.duckdb
+*.duckdb.wal
+.user.yml

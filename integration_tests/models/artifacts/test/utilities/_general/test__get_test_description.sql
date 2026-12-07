@@ -1,3 +1,7 @@
+-- depends_on: {{ ref('bi_column_analysis') }}
+-- depends_on: {{ ref('bi_dq_metrics') }}
+-- depends_on: {{ ref('data_test_relationships_b') }}
+-- depends_on: {{ ref('test_coverage') }}
 -- test not_null
 {% set result_node = {
     "test_metadata": {

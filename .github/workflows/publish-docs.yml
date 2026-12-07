@@ -6,12 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        adapter: ["snowflake"]
-        version: ["1.6.1"]
     container:
-      image: "ghcr.io/dbt-labs/dbt-${{ matrix.adapter }}:${{ matrix.version }}"
+      image: "python:3.12"
 
     permissions:
       pages: write      # to deploy to Pages
@@ -30,7 +26,7 @@ jobs:
 
       - name: install dependencies
         run: |
-          pip install mkdocs mkdocs-material mkdocs-minify-plugin mkdocs-simple-hooks
+          pip install "dbt-snowflake~=1.12.0" mkdocs mkdocs-material mkdocs-minify-plugin mkdocs-simple-hooks
 
       - name: build dbt docs site
         run: |
@@ -50,9 +46,6 @@ jobs:
 
       - name: build site
         run: |
-          cp -f README.md docs/index.md
-          # cp -f LICENSE docs/license.md
-          cp -f CONTRIBUTING.md docs/nav/development/contributing-guide.md
           mkdocs build --clean
 
       - name: setup pages

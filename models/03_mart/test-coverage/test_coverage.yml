@@ -3,15 +3,39 @@ models:
     description: |
       Providing test coverage metrics by each dbt invocation 
       (because of that, in order to get correct coverage value, it is recommended to perform `dbt build` in a single dbt job)
-
+    semantic_model:
+      enabled: true
+    agg_time_dimension: check_timestamp
+    derived_semantics:
+      entities:
+        - name: key
+          type: primary
+          expr: concat(check_timestamp, invocation_id)
+    metrics:
+      - name: test_coverage
+        description: Percentage of test coverage by each dbt invocation
+        label: Test Coverage
+        type: simple
+        agg: average
+        expr: coverage_pct
+      - name: test_to_column_ratio
+        description: Ratio between the number of tests vs the number of columns
+        label: Test to Column Ratio
+        type: simple
+        agg: average
     columns:
       - name: invocation_id
         description: dbt invocation id
+        dimension:
+          type: categorical
         data_tests:
           - not_null
           - unique
       - name: check_timestamp
         description: dbt test timestamp
+        granularity: day
+        dimension:
+          type: time
         data_tests:
           - not_null
       - name: all_tested_columns

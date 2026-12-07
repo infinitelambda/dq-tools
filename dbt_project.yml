@@ -1,13 +1,11 @@
 name: 'dq_tools'
 config-version: 2
-version: '1.2.0'
-require-dbt-version: ">=1.6.0"
+version: '2.0.0'
+require-dbt-version: ">=1.12.0"
 
 test-paths: ["tests"]
-target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 macro-paths: ["macros"]
-log-path: "logs"
 model-paths: ["models"]
 
 vars:
@@ -29,3 +27,11 @@ models:
   dq_tools:
     +database: "{{ var('dbt_dq_tool_database', target.database) }}"
     +schema: "{{ var('dbt_dq_tool_schema', target.schema) }}"
+
+# lazy: dbt Core 1.12 mis-links package metrics to the root project; semantic layer is dbt v2 only until fixed upstream
+semantic-models:
+  dq_tools:
+    +enabled: "{{ dbt_version is not string or not dbt_version.startswith('1.') }}"
+metrics:
+  dq_tools:
+    +enabled: "{{ dbt_version is not string or not dbt_version.startswith('1.') }}"

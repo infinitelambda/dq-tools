@@ -2,4 +2,5 @@ models:
   - name: test__get_tables_from_graph
     data_tests:
       - dq_tools.expression_is_true_db:
-          expression: actual = expected
+          arguments:
+            expression: actual = expected
